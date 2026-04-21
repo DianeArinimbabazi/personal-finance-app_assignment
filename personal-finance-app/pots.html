@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Finance – Pots</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-logo">finance</div>
+    <nav class="sidebar-nav">
+      <a class="nav-link" data-page="overview"     href="dashboard.html"><span class="nav-icon">🏠</span></a>
+      <a class="nav-link" data-page="transactions" href="transactions.html"><span class="nav-icon">↕️</span></a>
+      <a class="nav-link" data-page="budgets"      href="budgets.html"><span class="nav-icon">🥧</span></a>
+      <a class="nav-link" data-page="pots"         href="pots.html"><span class="nav-icon">💰</span></a>
+      <a class="nav-link" data-page="bills"        href="bills.html"><span class="nav-icon">📄</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="btn-logout-side" onclick="logout()">⬅️ Logout</button>
+    </div>
+  </aside>
+  <main class="main-content">
+    <div class="page-header">
+      <h1>Pots</h1>
+      <button class="btn-dark" onclick="openAddPotModal()">+Add New Pot</button>
+    </div>
+    <div class="pots-page-body">
+      <div id="pots-grid" class="pots-grid"></div>
+    </div>
+  </main>
+</div>
+<div class="modal-overlay" id="pot-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Add New Pot</h2>
+      <button class="modal-close" onclick="closeModal('pot-modal')">×</button>
+    </div>
+    <p class="modal-subtitle">Choose a name and set a target for your savings pot.</p>
+    <div id="pot-modal-error" class="modal-error"></div>
+    <div class="modal-field">
+      <label>Pot Name</label>
+      <input type="text" id="pot-name" placeholder="e.g. Rainy Days" maxlength="30" oninput="updatePotNameCount()" />
+      <div class="char-count" id="pot-name-count">30 characters left</div>
+    </div>
+    <div class="modal-field">
+      <label>Target Amount</label>
+      <div class="input-prefix-wrap">
+        <span class="input-prefix">$</span>
+        <input type="number" id="pot-target" placeholder="e.g. 2000" min="0" step="0.01" />
+      </div>
+    </div>
+    <div class="modal-field">
+      <label>Theme</label>
+      <div id="pot-swatches" class="theme-swatches"></div>
+      <input type="hidden" id="pot-theme" />
+    </div>
+    <button class="modal-submit" onclick="submitPot()">Submit</button>
+  </div>
+</div>
+<script src="dist/auth.js"></script>
+<script src="dist/app.js"></script>
+<script>initPots();</script>
+</body>
+</html>

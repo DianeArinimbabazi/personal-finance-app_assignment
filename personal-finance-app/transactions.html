@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Finance – Transactions</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-logo">finance</div>
+    <nav class="sidebar-nav">
+      <a class="nav-link" data-page="overview"     href="dashboard.html"><span class="nav-icon">🏠</span></a>
+      <a class="nav-link" data-page="transactions" href="transactions.html"><span class="nav-icon">↕️</span></a>
+      <a class="nav-link" data-page="budgets"      href="budgets.html"><span class="nav-icon">🥧</span></a>
+      <a class="nav-link" data-page="pots"         href="pots.html"><span class="nav-icon">💰</span></a>
+      <a class="nav-link" data-page="bills"        href="bills.html"><span class="nav-icon">📄</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="btn-logout-side" onclick="logout()">⬅️ Logout</button>
+    </div>
+  </aside>
+  <main class="main-content">
+    <div class="page-header">
+      <h1>Transactions</h1>
+      <button class="btn-dark" onclick="openAddTxModal()">+Add New Transaction</button>
+    </div>
+    <div class="tx-page-body">
+      <div class="tx-controls">
+        <div class="tx-filters">
+          <div class="tx-search-wrap">
+            <span class="tx-search-icon">🔍</span>
+            <input type="text" id="tx-search" placeholder="Search transaction" />
+          </div>
+          <div class="filter-group">
+            <label>Sort by</label>
+            <select id="tx-sort" class="filter-select">
+              <option value="latest">Latest</option>
+              <option value="oldest">Oldest</option>
+              <option value="a-z">A to Z</option>
+              <option value="z-a">Z to A</option>
+              <option value="highest">Highest</option>
+              <option value="lowest">Lowest</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Filter by Category</label>
+            <select id="tx-filter" class="filter-select"></select>
+          </div>
+        </div>
+        <div class="tx-table-header">
+          <div>Recipient / Sender</div>
+          <div>Category</div>
+          <div>Transaction Date</div>
+          <div style="text-align:right">Amount</div>
+        </div>
+        <div id="tx-tbody"></div>
+        <div class="pagination">
+          <button class="page-btn" id="btn-prev" onclick="txPrevPage()">◀ Prev</button>
+          <span class="page-info" id="page-info">Page 1 of 1</span>
+          <button class="page-btn" id="btn-next" onclick="txNextPage()">Next ▶</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="modal-overlay" id="tx-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Add New Transaction</h2>
+      <button class="modal-close" onclick="closeModal('tx-modal')">×</button>
+    </div>
+    <div id="tx-modal-error" class="modal-error"></div>
+    <div class="modal-field">
+      <label>Transaction Name</label>
+      <input type="text" id="tx-name" placeholder="e.g Urban Services Hub" maxlength="30" oninput="updateTxNameCount()" />
+      <div class="char-count" id="tx-name-count">30 characters left</div>
+    </div>
+    <div class="modal-field">
+      <label>Transaction Date</label>
+      <input type="date" id="tx-date" />
+    </div>
+    <div class="modal-field">
+      <label>Category</label>
+      <select id="tx-category"></select>
+    </div>
+    <div class="modal-field">
+      <label>Amount</label>
+      <div class="input-prefix-wrap">
+        <span class="input-prefix">$</span>
+        <input type="number" id="tx-amount" placeholder="e.g 1000" min="0" step="0.01" />
+      </div>
+    </div>
+    <div class="modal-field">
+      <label>Recurring</label>
+      <div class="recurring-wrap">
+        <input type="checkbox" id="tx-recurring" />
+        <span>Mark as recurring transaction</span>
+      </div>
+    </div>
+    <button class="modal-submit" onclick="submitTransaction()">Submit</button>
+  </div>
+</div>
+<script src="dist/auth.js"></script>
+<script src="dist/app.js"></script>
+<script>initTransactions();</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Finance – Recurring Bills</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-logo">finance</div>
+    <nav class="sidebar-nav">
+      <a class="nav-link" data-page="overview"     href="dashboard.html"><span class="nav-icon">🏠</span></a>
+      <a class="nav-link" data-page="transactions" href="transactions.html"><span class="nav-icon">↕️</span></a>
+      <a class="nav-link" data-page="budgets"      href="budgets.html"><span class="nav-icon">🥧</span></a>
+      <a class="nav-link" data-page="pots"         href="pots.html"><span class="nav-icon">💰</span></a>
+      <a class="nav-link" data-page="bills"        href="bills.html"><span class="nav-icon">📄</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="btn-logout-side" onclick="logout()">⬅️ Logout</button>
+    </div>
+  </aside>
+  <main class="main-content">
+    <div class="page-header">
+      <h1>Recurring Bills</h1>
+      <button class="btn-dark" onclick="openAddBillModal()">+Add New Bill</button>
+    </div>
+    <div class="bills-page-body">
+      <div class="bills-sidebar-cards">
+        <div class="bills-total-card">
+          <div class="bills-total-icon">🧾</div>
+          <div class="bills-total-label">Total bills</div>
+          <div class="bills-total-value" id="bills-total-val">$0.00</div>
+        </div>
+        <div class="bills-summary-card">
+          <h3>Summary</h3>
+          <div class="bills-summary-row"><span class="slabel">Paid bills</span><span class="svalue" id="bills-paid-val">$0.00</span></div>
+          <div class="bills-summary-row"><span class="slabel">Total Upcoming</span><span class="svalue" id="bills-upcoming-val">$0.00</span></div>
+          <div class="bills-summary-row"><span class="slabel">Due Soon</span><span class="svalue red" id="bills-duesoon-val">$0.00</span></div>
+        </div>
+      </div>
+      <div class="bills-main-card">
+        <div class="bills-controls">
+          <div class="bills-search-wrap">
+            <span class="bills-search-icon">🔍</span>
+            <input type="text" id="bills-search" placeholder="Search bills" />
+          </div>
+          <div class="filter-group" style="margin-left:auto">
+            <label>Sort by</label>
+            <select id="bills-sort" class="filter-select">
+              <option value="latest">Latest</option>
+              <option value="oldest">Oldest</option>
+              <option value="a-z">A to Z</option>
+              <option value="z-a">Z to A</option>
+              <option value="highest">Highest</option>
+              <option value="lowest">Lowers</option>
+            </select>
+          </div>
+        </div>
+        <div class="bills-table-header">
+          <div>Bill Title</div>
+          <div>Due Date</div>
+          <div style="text-align:right">Amount</div>
+        </div>
+        <div id="bills-tbody"></div>
+        <div class="pagination">
+          <button class="page-btn">◀ Prev</button>
+          <button class="page-btn" style="margin-left:auto">Next ▶</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="modal-overlay" id="bill-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Add New Bill</h2>
+      <button class="modal-close" onclick="closeModal('bill-modal')">×</button>
+    </div>
+    <div id="bill-modal-error" class="modal-error"></div>
+    <div class="modal-field">
+      <label>Bill Name</label>
+      <input type="text" id="bill-name" placeholder="e.g. Netflix" />
+    </div>
+    <div class="modal-field">
+      <label>Monthly Amount</label>
+      <div class="input-prefix-wrap">
+        <span class="input-prefix">$</span>
+        <input type="number" id="bill-amount" placeholder="e.g. 15.99" min="0" step="0.01" />
+      </div>
+    </div>
+    <div class="modal-field">
+      <label>Due Day of Month (1–31)</label>
+      <input type="number" id="bill-due" placeholder="e.g. 15" min="1" max="31" />
+    </div>
+    <button class="modal-submit" onclick="submitBill()">Submit</button>
+  </div>
+</div>
+<script src="dist/auth.js"></script>
+<script src="dist/app.js"></script>
+<script>initBills();</script>
+</body>
+</html>

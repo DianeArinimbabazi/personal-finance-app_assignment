@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Finance – Budgets</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-logo">finance</div>
+    <nav class="sidebar-nav">
+      <a class="nav-link" data-page="overview"     href="dashboard.html"><span class="nav-icon">🏠</span></a>
+      <a class="nav-link" data-page="transactions" href="transactions.html"><span class="nav-icon">↕️</span></a>
+      <a class="nav-link" data-page="budgets"      href="budgets.html"><span class="nav-icon">🥧</span></a>
+      <a class="nav-link" data-page="pots"         href="pots.html"><span class="nav-icon">💰</span></a>
+      <a class="nav-link" data-page="bills"        href="bills.html"><span class="nav-icon">📄</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="btn-logout-side" onclick="logout()">⬅️ Logout</button>
+    </div>
+  </aside>
+  <main class="main-content">
+    <div class="page-header">
+      <h1>Budgets</h1>
+      <button class="btn-dark" onclick="openAddBudgetModal()">+Add New Budget</button>
+    </div>
+    <div class="budgets-page-body">
+      <div id="budgets-grid" class="budgets-grid"></div>
+    </div>
+  </main>
+</div>
+<div class="modal-overlay" id="budget-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Add New Budget</h2>
+      <button class="modal-close" onclick="closeModal('budget-modal')">×</button>
+    </div>
+    <p class="modal-subtitle">Choose a category to set a spending budget. These categories can help you monitor spending.</p>
+    <div id="budget-modal-error" class="modal-error"></div>
+    <div class="modal-field">
+      <label>Category</label>
+      <select id="budget-category"></select>
+    </div>
+    <div class="modal-field">
+      <label>Maximum Spend</label>
+      <div class="input-prefix-wrap">
+        <span class="input-prefix">$</span>
+        <input type="number" id="budget-maxspend" placeholder="e.g. 2000" min="0" step="0.01" />
+      </div>
+    </div>
+    <div class="modal-field">
+      <label>Theme</label>
+      <div id="budget-swatches" class="theme-swatches"></div>
+      <input type="hidden" id="budget-theme" />
+    </div>
+    <button class="modal-submit" onclick="submitBudget()">Submit</button>
+  </div>
+</div>
+<script src="dist/auth.js"></script>
+<script src="dist/app.js"></script>
+<script>initBudgets();</script>
+</body>
+</html>
